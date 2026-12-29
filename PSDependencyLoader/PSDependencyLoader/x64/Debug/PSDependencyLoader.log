@@ -1,0 +1,6 @@
+﻿  dllmain.cpp
+C:\Users\bwild\source\repos\PSDependencyLoader\PSDependencyLoader\dllmain.cpp(19,1): warning C4715: 'LoadAllDependencies': not all control paths return a value
+     Creating library C:\Users\bwild\source\repos\PSDependencyLoader\x64\Debug\PSDependencyLoader.lib and object C:\Users\bwild\source\repos\PSDependencyLoader\x64\Debug\PSDependencyLoader.exp
+  PSDependencyLoader.vcxproj -> C:\Users\bwild\source\repos\PSDependencyLoader\x64\Debug\PSDependencyLoader.dll
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.
