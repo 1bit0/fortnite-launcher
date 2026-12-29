@@ -1,9 +1,9 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\bwild\\source\\repos\\PSDependencyLoader\\",
+  "WorkspaceRootPath": "C:\\Users\\bwild\\Downloads\\BuildingRace\\fortnite-launcher\\PSDependencyLoader\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{830D7ADD-C2E6-464A-BD36-5A453991EFE9}|PSDependencyLoader\\PSDependencyLoader.vcxproj|C:\\Users\\bwild\\source\\repos\\PSDependencyLoader\\PSDependencyLoader\\dllmain.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "AbsoluteMoniker": "D:0:0:{830D7ADD-C2E6-464A-BD36-5A453991EFE9}|PSDependencyLoader\\PSDependencyLoader.vcxproj|C:\\Users\\bwild\\Downloads\\BuildingRace\\fortnite-launcher\\PSDependencyLoader\\PSDependencyLoader\\dllmain.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{830D7ADD-C2E6-464A-BD36-5A453991EFE9}|PSDependencyLoader\\PSDependencyLoader.vcxproj|solutionrelative:PSDependencyLoader\\dllmain.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
@@ -28,9 +28,9 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "dllmain.cpp",
-              "DocumentMoniker": "C:\\Users\\bwild\\source\\repos\\PSDependencyLoader\\PSDependencyLoader\\dllmain.cpp",
+              "DocumentMoniker": "C:\\Users\\bwild\\Downloads\\BuildingRace\\fortnite-launcher\\PSDependencyLoader\\PSDependencyLoader\\dllmain.cpp",
               "RelativeDocumentMoniker": "PSDependencyLoader\\dllmain.cpp",
-              "ToolTip": "C:\\Users\\bwild\\source\\repos\\PSDependencyLoader\\PSDependencyLoader\\dllmain.cpp",
+              "ToolTip": "C:\\Users\\bwild\\Downloads\\BuildingRace\\fortnite-launcher\\PSDependencyLoader\\PSDependencyLoader\\dllmain.cpp",
               "RelativeToolTip": "PSDependencyLoader\\dllmain.cpp",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAQAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
