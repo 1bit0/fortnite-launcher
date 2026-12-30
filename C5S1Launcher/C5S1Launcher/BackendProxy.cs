@@ -38,6 +38,7 @@ namespace C5S1Launcher
             remoteIp = targetIp;
             remotePort = targetPort;
             listenerHandlerThread = new Thread(ListenerHandler);
+            listenerHandlerThread.IsBackground = true;
             listenerHandlerThread.Start();
             isRunning = true;
         }
@@ -60,11 +61,12 @@ namespace C5S1Launcher
                 return -1;
             }
 
-            HttpClient client = new HttpClient();
-            HttpRequestMessage request = new(HttpMethod.Get, $"http://{serverIp}:{port}/ping");
-            long timeBeforeResponse = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
             try
             {
+                HttpClient client = new HttpClient();
+                HttpRequestMessage request = new(HttpMethod.Get, $"http://{serverIp}:{port}/ping");
+                long timeBeforeResponse = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
                 var response = client.Send(request);
                 string responseContent = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
                 PingResponse? deserializedResponse = JsonSerializer.Deserialize<PingResponse>(responseContent, new JsonSerializerOptions { IncludeFields = true, PropertyNameCaseInsensitive = true });
@@ -84,27 +86,30 @@ namespace C5S1Launcher
         {
             HttpClient client = new();
             HttpRequestMessage request = new(HttpMethod.Get, "https://pastebin.com/raw/weXM892P");
-            HttpResponseMessage response = client.Send(request);
-            if (response.Content == null || !response.IsSuccessStatusCode)
+            string[] data = { };
+            try
             {
-                return null;
+                HttpResponseMessage response = client.Send(request);
+                if (response.Content == null || !response.IsSuccessStatusCode)
+                {
+                    return null;
+                }
+                data = response.Content.ReadAsStringAsync().GetAwaiter().GetResult().Trim().Split(":");
             }
-            string[] data = response.Content.ReadAsStringAsync().GetAwaiter().GetResult().Trim().Split(":");
+            catch
+            {
+                MessageBox.Show("Failed to fetch server info. Please check your internet connection. If you are connected and this happens again, you may need to update your launcher.");
+            }
+            
+
             IPAddress ip;
             int port;
             try
             {
                 port = int.Parse(data[1]);
-            }
-            catch {
-                return null;
-            }
-            try
-            {
                 ip = IPAddress.Parse(data[0]);
             }
-            catch
-            {
+            catch {
                 return null;
             }
             return new BackendInfo(ip.ToString(), port);
@@ -112,8 +117,19 @@ namespace C5S1Launcher
 
         public void ListenerHandler()
         {
-            listener.Prefixes.Add($"http://127.0.0.1:{localPort}/");
-            listener.Start();
+            try
+            {
+                listener.Prefixes.Add($"http://127.0.0.1:{localPort}/");
+                listener.Start();
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show("Failed to start local proxy (necessary to connect to the backend). This could be caused by something else on your computer listening on port 3551.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (Globals.currentGameInstance != null && Globals.currentGameInstance.isCurrentlyRunning)
+                {
+                    Globals.currentGameInstance.Destroy();
+                }
+            }
             HttpClient remoteRequestClient = new();
             while (!stopListening)
             {

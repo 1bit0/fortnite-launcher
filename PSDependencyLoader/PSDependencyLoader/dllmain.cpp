@@ -11,10 +11,7 @@ DWORD WINAPI LoadAllDependencies(LPVOID lpParam) {
         MessageBoxA(NULL, "Memory.dll has failed to load.", "Game Crash", MB_OK | MB_ICONERROR);
         ExitProcess(1);
     }
-    while (FindWindowA("UnrealWindow", nullptr)) {
-        Sleep(500);
-    }
-    Sleep(3000);
+    Sleep(15000); // Make sure the game has plenty of time to load
     HMODULE erbiumClientHandle = LoadLibraryW(L"ErbiumClient.dll");
     if (!erbiumClientHandle) {
         MessageBoxA(NULL, "ErbiumClient.dll has failed to load.", "Game Crash", MB_OK | MB_ICONERROR);

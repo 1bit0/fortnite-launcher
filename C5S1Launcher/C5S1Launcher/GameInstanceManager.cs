@@ -28,7 +28,8 @@ namespace C5S1Launcher
                 }
                 catch{}
             }
-            if (serverIp.Trim() != "127.0.0.1" || serverPort != 3551) // Local proxy needed, as the backend is remote/on a different port
+            isCurrentlyRunning = true;
+            if (!Globals.local) // Local proxy needed
             {
                 if (BackendProxy.Instance == null || !BackendProxy.Instance.isRunning)
                 {
@@ -64,6 +65,7 @@ namespace C5S1Launcher
             else
             {
                 MessageBox.Show("Failed to launch FortniteLauncher.exe, which is necessary to play the game. Your game folder is probably missing it. Please try re-downloading.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                isCurrentlyRunning = false;
                 return;
             }
 
@@ -79,6 +81,7 @@ namespace C5S1Launcher
             {
                 fnLauncherProcess.Kill();
                 MessageBox.Show("Failed to launch FortniteClient-Win64-Shipping_EAC.exe, which is necessary to play the game. Your game folder is probably missing it. Please try re-downloading.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                isCurrentlyRunning = false;
                 return;
             }
 
@@ -90,34 +93,51 @@ namespace C5S1Launcher
                 fnLauncherProcess.Kill();
                 eacLauncherProcess.Kill();
                 MessageBox.Show("Failed to launch FortniteClient-Win64-Shipping.exe, which is necessary to play the game. Your game folder is probably missing it. Please try re-downloading.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                isCurrentlyRunning = false;
                 return;
             }
-            isCurrentlyRunning = true;
             Thread gameWatcherThread = new Thread(() => GameProcessWatcher(gameProcess));
+            gameWatcherThread.IsBackground = true;
             gameWatcherThread.Start();
         }
 
-        void GameProcessWatcher(Process gameProcess)
+        private void GameProcessWatcher(Process gameProcess)
         {
             while (true)
             {
                 if (gameProcess.HasExited)
                 {
-                    isCurrentlyRunning = false;
-                    try
-                    {
-                        Process eacProcess = Process.GetProcessById(eacLauncherPid);
-                        eacProcess.Kill();
-                    }catch{}
-                    try
-                    {
-                        Process fnLauncherProcess = Process.GetProcessById(fnLauncherPid);
-                        fnLauncherProcess.Kill();
-                    }catch{}
-                    return;
+                    this.Destroy();
                 }
                 Thread.Sleep(1000);
             }
+        }
+
+        public void Destroy()
+        {
+            if (BackendProxy.Instance != null && BackendProxy.Instance.isRunning)
+            {
+                BackendProxy.Instance.Destroy();
+            }
+            try
+            {
+                Process eacProcess = Process.GetProcessById(this.eacLauncherPid);
+                eacProcess.Kill();
+            }
+            catch { }
+            try
+            {
+                Process fnLauncherProcess = Process.GetProcessById(this.fnLauncherPid);
+                fnLauncherProcess.Kill();
+            }
+            catch { }
+            try
+            {
+                Process fnClientProcess = Process.GetProcessById(this.gameClientPid);
+                fnClientProcess.Kill();
+            }
+            catch { }
+            this.isCurrentlyRunning = false;
         }
 
     }

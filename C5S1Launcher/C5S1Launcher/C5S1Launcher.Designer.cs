@@ -38,9 +38,9 @@
             label3 = new Label();
             linkLabel1 = new LinkLabel();
             panel3 = new Panel();
+            linkLabel4 = new LinkLabel();
             linkLabel3 = new LinkLabel();
             linkLabel2 = new LinkLabel();
-            linkLabel4 = new LinkLabel();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
             SuspendLayout();
@@ -162,6 +162,18 @@
             panel3.Size = new Size(285, 477);
             panel3.TabIndex = 8;
             // 
+            // linkLabel4
+            // 
+            linkLabel4.AutoSize = true;
+            linkLabel4.Location = new Point(58, 136);
+            linkLabel4.Name = "linkLabel4";
+            linkLabel4.Size = new Size(169, 15);
+            linkLabel4.TabIndex = 10;
+            linkLabel4.TabStop = true;
+            linkLabel4.Text = "Reboot Launcher - Memory.dll";
+            linkLabel4.VisitedLinkColor = Color.Blue;
+            linkLabel4.LinkClicked += linkLabel4_LinkClicked;
+            // 
             // linkLabel3
             // 
             linkLabel3.AutoSize = true;
@@ -185,17 +197,6 @@
             linkLabel2.Text = "Magnesium - Game Server";
             linkLabel2.VisitedLinkColor = Color.Blue;
             linkLabel2.LinkClicked += linkLabel2_LinkClicked;
-            // 
-            // linkLabel4
-            // 
-            linkLabel4.AutoSize = true;
-            linkLabel4.Location = new Point(58, 136);
-            linkLabel4.Name = "linkLabel4";
-            linkLabel4.Size = new Size(169, 15);
-            linkLabel4.TabIndex = 10;
-            linkLabel4.TabStop = true;
-            linkLabel4.Text = "Reboot Launcher - Memory.dll";
-            linkLabel4.VisitedLinkColor = Color.Blue;
             // 
             // C5S1Launcher
             // 

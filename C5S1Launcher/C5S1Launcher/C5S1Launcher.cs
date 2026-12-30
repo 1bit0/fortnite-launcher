@@ -93,6 +93,7 @@ namespace C5S1Launcher
             {
                 textBox2.Text = Properties.Settings.Default.Username;
             }
+            Globals.local = File.Exists(Directory.GetCurrentDirectory() + "\\local.txt");
         }
 
         private void C5S1Launcher_FormClosing(object sender, EventArgs e)
@@ -119,12 +120,17 @@ namespace C5S1Launcher
         private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             Process.Start(new ProcessStartInfo("https://github.com/Ralzify/Magnesium") { UseShellExecute = true });
-            
+
         }
 
         private void linkLabel3_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             Process.Start(new ProcessStartInfo("https://github.com/Ducki67/Voltronite-fork1") { UseShellExecute = true });
+        }
+
+        private void linkLabel4_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo("https://github.com/Milxnor/Reboot-Launcher") { UseShellExecute = true });
         }
     }
 }

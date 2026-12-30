@@ -10,5 +10,6 @@ namespace C5S1Launcher
     {
         public static GameInstanceManager? currentGameInstance;
         public static BackendInfo? backendInfo = null;
+        public static bool local = false;
     }
 }
